@@ -140,7 +140,7 @@ if (appCopyRoomButton) {
 
 async function getJoinUrl(code) {
     try {
-        const response = await fetch(`/join-url?room=${encodeURIComponent(code)}`, {
+        const response = await fetch(`/api/join-url?room=${encodeURIComponent(code)}`, {
             cache: "no-store"
         });
         if (response.ok) {

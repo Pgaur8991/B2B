@@ -1,4 +1,4 @@
-const socket = io();
+const socket = io({ path: "/api/socket-io/socket.io", transports: ["websocket"] });
 
 // Make Socket.IO available to the other frontend files.
 window.socket = socket;
@@ -13,6 +13,12 @@ socket.on("connect", () => {
     if (typeof window.updateStatus === "function") {
         window.updateStatus("Connected to signaling server");
     }
+});
+
+socket.on("connect_error", (error) => {
+    console.error("B2B signaling connection failed:", error);
+    if (typeof window.updateStatus === "function") window.updateStatus("Signaling server unavailable.");
+    if (typeof window.showError === "function") window.showError(error.message || "Could not connect to the signaling server.");
 });
 
 socket.on("disconnect", () => {

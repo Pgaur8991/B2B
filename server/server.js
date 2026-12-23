@@ -6,9 +6,9 @@ const { Server } = require("socket.io");
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+const io = new Server(server, { path: "/api/socket-io/socket.io" });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Serve frontend
 app.use(express.static(path.join(__dirname, "../public")));
@@ -29,7 +29,7 @@ function getLanAddress() {
     return null;
 }
 
-app.get("/join-url", (req, res) => {
+app.get(["/join-url", "/api/join-url"], (req, res) => {
     const roomCode = String(req.query.room || "").trim().toUpperCase();
 
     if (!/^[A-Z0-9]{6}$/.test(roomCode)) {
